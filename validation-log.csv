@@ -1,0 +1,7 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal input: reset=0 enable=1 input_a=1 input_b=1 (practice case T08),Y=1,Y=1,PASS,evidence/run_practice_data.log (line T08)
+T02,Missing or empty input: input_b empty (synthetic S01),"Rejected, value not silently replaced",Rejected: MISSING value in 'input_b',PASS,evidence/run_synthetic_edge_cases.log (S01)
+T03,"Constraint violation: input_a=2, not 0/1 (synthetic S02)",Rejected as out of range,Rejected: CONSTRAINT VIOLATION 'input_a'='2',PASS,evidence/run_synthetic_edge_cases.log (S02)
+T04,Reset priority: reset=1 enable=1 input_a=1 input_b=1 (practice case T16),Y=0,Y=0,PASS,evidence/run_practice_data.log (line T16)
+T05,Full table: all 16 rows of practice-data.csv,16/16 match expected_output,16/16 match,PASS,evidence/run_practice_data.log
+T06,Reset priority repeat (synthetic S03),Y=0,Y=0,PASS,evidence/run_synthetic_edge_cases.log (S03)
